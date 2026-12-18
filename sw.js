@@ -1,5 +1,5 @@
 // 오프라인 지원: 페이지는 네트워크 우선(최신 버전), 나머지는 캐시 우선 + 백그라운드 갱신
-const CACHE = 'bpm-unit-v1';
+const CACHE = 'bpm-unit-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest',
                './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
 

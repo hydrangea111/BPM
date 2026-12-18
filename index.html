@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TAP / BPM UNIT</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23141416'/%3E%3Cpath%20d='M22%2052%2028%2014h8l6%2038z'%20fill='none'%20stroke='%23ffb020'%20stroke-width='4'%20stroke-linejoin='round'/%3E%3Cpath%20d='M32%2044%2042%2018'%20stroke='%23e8483f'%20stroke-width='4'%20stroke-linecap='round'/%3E%3Ccircle%20cx='40'%20cy='23'%20r='4.5'%20fill='%23ffb020'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23141416'/%3E%3Cpath%20d='M22%2052%2028%2014h8l6%2038z'%20fill='none'%20stroke='%23e6bd7a'%20stroke-width='4'%20stroke-linejoin='round'/%3E%3Cpath%20d='M32%2044%2042%2018'%20stroke='%23e8483f'%20stroke-width='4'%20stroke-linecap='round'/%3E%3Ccircle%20cx='40'%20cy='23'%20r='4.5'%20fill='%23e6bd7a'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#141416">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -24,9 +24,9 @@
     --panel-b: #1b1c20;
     --panel-border: #3d3e44;
     --screen: #0a0b0c;
-    --amber: #ffb020;
-    --amber-dim: #6b4a18;
-    --amber-glow: rgba(255, 176, 32, .55);
+    --amber: #e6bd7a;
+    --amber-dim: #6e5634;
+    --amber-glow: rgba(230, 189, 122, .38);
     --red: #e8483f;
     --red-dark: #a52f27;
     --text: #eeece6;
@@ -151,7 +151,7 @@
   .fullscreen-btn:hover {
     color: var(--text);
     border-color: var(--amber-dim);
-    background: rgba(255,176,32,.06);
+    background: rgba(230,189,122,.06);
   }
 
   .fullscreen-btn svg { width: 13px; height: 13px; }
@@ -223,7 +223,7 @@
     margin-top: 6px;
     font-size: 11px;
     letter-spacing: .12em;
-    color: #5a4520;
+    color: #5e4b30;
     text-align: right;
   }
 
@@ -369,7 +369,7 @@
   .reset-button:hover {
     color: var(--text);
     border-color: var(--amber-dim);
-    background: rgba(255,176,32,.06);
+    background: rgba(230,189,122,.06);
   }
 
   .reset-button svg { width: 13px; height: 13px; }
@@ -415,9 +415,9 @@
   .tab:hover { color: var(--text); }
 
   .tab.active {
-    color: #1a1305;
+    color: #1c1710;
     background: var(--amber);
-    box-shadow: 0 0 10px var(--amber-glow);
+    box-shadow: 0 1px 3px rgba(0,0,0,.4);
   }
 
   .view[hidden] { display: none; }
@@ -462,7 +462,7 @@
   }
   .metro-step:hover {
     border-color: var(--amber-dim);
-    background: rgba(255,176,32,.08);
+    background: rgba(230,189,122,.08);
   }
 
   .metro-slider {
@@ -493,9 +493,9 @@
   }
   .metro-play:active { transform: scale(.97); }
   .metro-play.on {
-    color: #1a1305;
+    color: #1c1710;
     background: var(--amber);
-    box-shadow: 0 0 18px var(--amber-glow);
+    box-shadow: 0 6px 14px rgba(0,0,0,.35);
   }
   .metro-play svg { width: 18px; height: 18px; }
   .metro-play .icon-stop { display: none; }
@@ -520,7 +520,7 @@
   .metro-sync:hover {
     color: var(--text);
     border-color: var(--amber-dim);
-    background: rgba(255,176,32,.06);
+    background: rgba(230,189,122,.06);
   }
 
   /* 메트로놈 시각 표시: 진자 + 박자 램프 */
@@ -604,7 +604,7 @@
   }
 
   .beat-lamps span.hit {
-    color: #1a1305;
+    color: #1c1710;
     background: var(--amber);
     box-shadow: 0 0 14px 3px var(--amber-glow);
   }
