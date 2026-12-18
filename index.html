@@ -6,6 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TAP / BPM UNIT</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23141416'/%3E%3Cpath%20d='M22%2052%2028%2014h8l6%2038z'%20fill='none'%20stroke='%23ffb020'%20stroke-width='4'%20stroke-linejoin='round'/%3E%3Cpath%20d='M32%2044%2042%2018'%20stroke='%23e8483f'%20stroke-width='4'%20stroke-linecap='round'/%3E%3Ccircle%20cx='40'%20cy='23'%20r='4.5'%20fill='%23ffb020'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#141416">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="BPM">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -151,6 +158,8 @@
   .fullscreen-btn .icon-collapse { display: none; }
   .fullscreen-btn.is-full .icon-expand { display: none; }
   .fullscreen-btn.is-full .icon-collapse { display: block; }
+
+  .install-btn[hidden] { display: none; }
 
   .topbar-right {
     display: flex;
@@ -514,6 +523,106 @@
     background: rgba(255,176,32,.06);
   }
 
+  /* 메트로놈 시각 표시: 진자 + 박자 램프 */
+  .pend-zone {
+    position: relative;
+    height: clamp(150px, 30vw, 200px);
+    margin: 0 6px 14px;
+    overflow: hidden;
+  }
+
+  .pend-scale {
+    position: absolute;
+    left: 50%;
+    bottom: 10px;
+    width: 76%;
+    aspect-ratio: 2 / 1;
+    transform: translateX(-50%);
+    border: 2px dashed #33343a;
+    border-bottom: none;
+    border-radius: 999px 999px 0 0;
+  }
+
+  .pendulum {
+    position: absolute;
+    left: 50%;
+    bottom: 10px;
+    width: 4px;
+    height: 88%;
+    margin-left: -2px;
+    border-radius: 2px;
+    background: linear-gradient(to top, var(--steel), #9a9ca3);
+    transform-origin: 50% 100%;
+    transform: rotate(0deg);
+    transition: transform .4s ease-in-out;
+  }
+
+  .pendulum::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 22%;
+    width: 22px;
+    height: 16px;
+    margin-left: -11px;
+    border-radius: 4px;
+    background: var(--amber);
+    box-shadow: 0 0 10px var(--amber-glow);
+  }
+
+  .pend-pivot {
+    position: absolute;
+    left: 50%;
+    bottom: 4px;
+    width: 14px;
+    height: 14px;
+    margin-left: -7px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #7c7e85, var(--steel) 60%, #2c2d31);
+  }
+
+  .beat-lamps {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin: 0 0 24px;
+  }
+
+  .beat-lamps span {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Major Mono Display', monospace;
+    font-size: 14px;
+    color: #55575e;
+    background: #232428;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,.6);
+    transition: background .1s ease, box-shadow .1s ease, color .1s ease;
+  }
+
+  .beat-lamps span.hit {
+    color: #1a1305;
+    background: var(--amber);
+    box-shadow: 0 0 14px 3px var(--amber-glow);
+  }
+
+  .beat-lamps span.hit.down {
+    background: var(--red);
+    color: #fff;
+    box-shadow: 0 0 16px 4px rgba(232,72,63,.6);
+  }
+
+  #viewMetro .screen.pulse .bpm-display {
+    text-shadow: 0 0 22px var(--amber-glow), 0 0 44px var(--amber-glow);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pendulum { transition: none; }
+  }
+
   /* 접근성: 모션 최소화 */
   @media (prefers-reduced-motion: reduce) {
     .power-led { animation: none; }
@@ -536,6 +645,9 @@
     <div class="brand"><span class="power-led"></span>TAP TEMPO UNIT</div>
     <div class="topbar-right">
       <div class="model">MK.1</div>
+      <button class="fullscreen-btn install-btn" id="installBtn" title="앱으로 설치" aria-label="앱으로 설치" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+      </button>
       <button class="fullscreen-btn" id="fullscreenBtn" title="전체화면" aria-label="전체화면 전환">
         <svg class="icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
         <svg class="icon-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
@@ -577,10 +689,7 @@
     </button>
   </div>
 
-  <p class="instructions">
-    버튼 클릭 또는 아무 키보드 키로 박자를 두드리세요.<br>
-    링 LED는 탭할 때마다 채워지고, BPM이 잡히면 그 템포로 깜빡입니다.
-  </p>
+  <p class="instructions">PRESS ANY KEY</p>
   </div>
 
   <div class="view" id="viewMetro" hidden>
@@ -590,6 +699,16 @@
         <span class="bpm-unit">BPM</span>
       </div>
       <div class="screen-sub"><span class="beat-led" id="beatLed"></span><span id="metroStatus">STOPPED</span></div>
+    </div>
+
+    <div class="pend-zone" aria-hidden="true">
+      <div class="pend-scale"></div>
+      <div class="pendulum" id="pendulum"></div>
+      <div class="pend-pivot"></div>
+    </div>
+
+    <div class="beat-lamps" id="beatLamps" aria-hidden="true">
+      <span>1</span><span>2</span><span>3</span><span>4</span>
     </div>
 
     <div class="metro-controls">
@@ -606,9 +725,6 @@
 
     <button class="metro-sync" id="metroSync">탭으로 잡은 BPM 가져오기</button>
 
-    <p class="instructions">
-      − / + 또는 슬라이더로 BPM을 정하고 START를 누르면 박자 소리가 납니다.
-    </p>
   </div>
 </div>
 
@@ -783,6 +899,29 @@
     metroSlider.value = metroBpm;
   }
 
+  const pendulum  = document.getElementById('pendulum');
+  const beatLamps = [...document.getElementById('beatLamps').children];
+  const metroScreen = document.querySelector('#viewMetro .screen');
+  let beatIndex = 0;
+
+  // 박마다: 진자는 반대편 끝으로 한 박 동안 이동, 램프·화면은 번쩍
+  function showBeat(beat) {
+    if (!metroOn) return;
+    const beatSec = 60 / metroBpm;
+    pendulum.style.transition = `transform ${beatSec}s ease-in-out`;
+    pendulum.style.transform = `rotate(${beat % 2 ? -26 : 26}deg)`;
+
+    const n = beat % 4;
+    beatLamps.forEach((l, i) => l.classList.toggle('hit', i === n));
+    beatLamps[n].classList.toggle('down', n === 0);
+    const off = Math.min(120, beatSec * 500);
+    setTimeout(() => beatLamps[n].classList.remove('hit'), off);
+
+    beatLed.classList.add('hit');
+    metroScreen.classList.add('pulse');
+    setTimeout(() => { beatLed.classList.remove('hit'); metroScreen.classList.remove('pulse'); }, off);
+  }
+
   function scheduleClick(time) {
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
@@ -794,10 +933,8 @@
     osc.start(time);
     osc.stop(time + 0.06);
     // 소리 나는 순간에 맞춰 비트 LED 깜빡임
-    setTimeout(() => {
-      beatLed.classList.add('hit');
-      setTimeout(() => beatLed.classList.remove('hit'), 80);
-    }, Math.max(0, (time - audioCtx.currentTime) * 1000));
+    const beat = beatIndex++;
+    setTimeout(() => showBeat(beat), Math.max(0, (time - audioCtx.currentTime) * 1000));
   }
 
   function metroScheduler() {
@@ -811,6 +948,7 @@
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
     audioCtx.resume();
     nextClickTime = audioCtx.currentTime + 0.05;
+    beatIndex = 0;
     metroOn = true;
     metroScheduler();
     metroTimer = setInterval(metroScheduler, 25);
@@ -828,6 +966,9 @@
     metroBtn.setAttribute('aria-pressed', 'false');
     metroLabel.textContent = 'START';
     metroStatus.textContent = 'STOPPED';
+    pendulum.style.transition = 'transform .4s ease-out';
+    pendulum.style.transform = 'rotate(0deg)';
+    beatLamps.forEach(l => l.classList.remove('hit', 'down'));
   }
 
   metroBtn.addEventListener('click', (e) => {
@@ -878,6 +1019,28 @@
     fullscreenBtn.classList.toggle('is-full', !!document.fullscreenElement);
     scheduleLayout();
   });
+
+  // ---- 웹앱 설치 (PWA) ----
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+
+  const installBtn = document.getElementById('installBtn');
+  let installPrompt = null;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    installPrompt = e;
+    installBtn.hidden = false;
+  });
+  installBtn.addEventListener('click', async (e) => {
+    e.currentTarget.blur();
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    installPrompt = null;
+    installBtn.hidden = true;
+  });
+  window.addEventListener('appinstalled', () => { installBtn.hidden = true; });
 </script>
 </body>
 </html>
