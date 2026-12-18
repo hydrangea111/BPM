@@ -623,27 +623,6 @@
     .pendulum { transition: none; }
   }
 
-  /* 메트로놈 화면 전용 색: 노랑 대신 청록 LED 톤 */
-  #viewMetro {
-    --amber: #4fd6c4;
-    --amber-dim: #1f5a53;
-    --amber-glow: rgba(79, 214, 196, .45);
-  }
-  #viewMetro .screen-sub { color: #1f4e48; }
-  #viewMetro .metro-step:hover,
-  #viewMetro .metro-sync:hover { background: rgba(79,214,196,.08); }
-  #viewMetro .metro-play.on {
-    color: var(--amber);
-    background: #12201f;
-    box-shadow: inset 0 0 0 2px var(--amber), 0 0 16px var(--amber-glow);
-  }
-  #viewMetro .beat-lamps span.hit { color: #062421; }
-  #viewMetro .beat-lamps span.hit.down {
-    background: #e6fffb;
-    color: #062421;
-    box-shadow: 0 0 18px 5px var(--amber-glow);
-  }
-
   /* 접근성: 모션 최소화 */
   @media (prefers-reduced-motion: reduce) {
     .power-led { animation: none; }
