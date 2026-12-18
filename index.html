@@ -376,6 +376,144 @@
     text-align: center;
   }
 
+
+  /* 탭 전환 */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    padding: 4px;
+    margin: 0 6px 20px;
+    background: var(--screen);
+    border-radius: 999px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,.7);
+  }
+
+  .tab {
+    flex: 1;
+    padding: 8px 0;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+
+  .tab:hover { color: var(--text); }
+
+  .tab.active {
+    color: #1a1305;
+    background: var(--amber);
+    box-shadow: 0 0 10px var(--amber-glow);
+  }
+
+  .view[hidden] { display: none; }
+
+  /* 메트로놈 화면 */
+  .beat-led {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: #3a3b40;
+    vertical-align: middle;
+    transition: background .08s ease, box-shadow .08s ease;
+  }
+  .beat-led.hit {
+    background: #fff4d9;
+    box-shadow: 0 0 10px 3px var(--amber-glow);
+  }
+
+  .metro-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    margin: 6px 0 26px;
+  }
+
+  .metro-step {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1px solid var(--panel-border);
+    background: rgba(255,255,255,.03);
+    color: var(--text);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  .metro-step:hover {
+    border-color: var(--amber-dim);
+    background: rgba(255,176,32,.08);
+  }
+
+  .metro-slider {
+    flex: 1;
+    max-width: 260px;
+    accent-color: var(--amber);
+  }
+
+  .metro-play {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: min(240px, 70%);
+    margin: 0 auto 22px;
+    padding: 18px 0;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    color: rgba(255,255,255,.92);
+    background: linear-gradient(165deg, #b1443c 0%, #93342d 45%, #732922 100%);
+    box-shadow: 0 8px 18px rgba(0,0,0,.4), inset 0 1px 1px rgba(255,255,255,.12), inset 0 -8px 14px rgba(0,0,0,.3);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.5em;
+    font-weight: 700;
+    letter-spacing: .12em;
+    transition: transform .08s ease, background .15s ease;
+  }
+  .metro-play:active { transform: scale(.97); }
+  .metro-play.on {
+    color: #1a1305;
+    background: var(--amber);
+    box-shadow: 0 0 18px var(--amber-glow);
+  }
+  .metro-play svg { width: 18px; height: 18px; }
+  .metro-play .icon-stop { display: none; }
+  .metro-play.on .icon-play { display: none; }
+  .metro-play.on .icon-stop { display: block; }
+
+  .metro-sync {
+    display: block;
+    margin: 0 auto;
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--panel-border);
+    color: var(--muted);
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    transition: all .15s ease;
+  }
+  .metro-sync:hover {
+    color: var(--text);
+    border-color: var(--amber-dim);
+    background: rgba(255,176,32,.06);
+  }
+
   /* 접근성: 모션 최소화 */
   @media (prefers-reduced-motion: reduce) {
     .power-led { animation: none; }
@@ -405,6 +543,12 @@
     </div>
   </div>
 
+  <div class="tabs" role="tablist">
+    <button class="tab active" id="tabBpm" role="tab" aria-selected="true" data-view="viewBpm">BPM</button>
+    <button class="tab" id="tabMetro" role="tab" aria-selected="false" data-view="viewMetro">METRONOME</button>
+  </div>
+
+  <div class="view" id="viewBpm">
   <div class="screen">
     <div class="bpm-row">
       <span class="bpm-display" id="bpmDisplay">--</span>
@@ -437,6 +581,35 @@
     버튼 클릭 또는 아무 키보드 키로 박자를 두드리세요.<br>
     링 LED는 탭할 때마다 채워지고, BPM이 잡히면 그 템포로 깜빡입니다.
   </p>
+  </div>
+
+  <div class="view" id="viewMetro" hidden>
+    <div class="screen">
+      <div class="bpm-row">
+        <span class="bpm-display" id="metroBpm">120</span>
+        <span class="bpm-unit">BPM</span>
+      </div>
+      <div class="screen-sub"><span class="beat-led" id="beatLed"></span><span id="metroStatus">STOPPED</span></div>
+    </div>
+
+    <div class="metro-controls">
+      <button class="metro-step" id="metroDown" aria-label="BPM 1 내리기">&minus;</button>
+      <input class="metro-slider" id="metroSlider" type="range" min="20" max="300" value="120" aria-label="메트로놈 BPM">
+      <button class="metro-step" id="metroUp" aria-label="BPM 1 올리기">+</button>
+    </div>
+
+    <button class="metro-play" id="metroBtn" aria-pressed="false">
+      <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l15 9-15 9z"/></svg>
+      <svg class="icon-stop" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+      <span id="metroLabel">START</span>
+    </button>
+
+    <button class="metro-sync" id="metroSync">탭으로 잡은 BPM 가져오기</button>
+
+    <p class="instructions">
+      − / + 또는 슬라이더로 BPM을 정하고 START를 누르면 박자 소리가 납니다.
+    </p>
+  </div>
 </div>
 
 <script>
@@ -567,6 +740,7 @@
   tapBtn.addEventListener('click', handleTap);
 
   window.addEventListener('keydown', (e) => {
+    if (document.getElementById('viewBpm').hidden) return; // 메트로놈 탭에서는 키로 탭하지 않음
     if (e.target.tagName === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) {
       e.preventDefault();
     }
@@ -584,6 +758,107 @@
     resetCalculator();
     e.currentTarget.blur();
   });
+
+  // ---- 메트로놈: Web Audio 룩어헤드 스케줄러 (setInterval 드리프트 방지) ----
+  const metroBtn   = document.getElementById('metroBtn');
+  const metroLabel = document.getElementById('metroLabel');
+  const metroBpmEl = document.getElementById('metroBpm');
+  const metroSlider = document.getElementById('metroSlider');
+  const metroStatus = document.getElementById('metroStatus');
+  const metroSync  = document.getElementById('metroSync');
+  const beatLed    = document.getElementById('beatLed');
+  const metroDown  = document.getElementById('metroDown');
+  const metroUp    = document.getElementById('metroUp');
+
+  const METRO_MIN = 20, METRO_MAX = 300;
+  let metroBpm = 120;
+  let metroOn = false;
+  let audioCtx = null;
+  let nextClickTime = 0;
+  let metroTimer = null;
+
+  function setMetroBpm(v) {
+    metroBpm = Math.max(METRO_MIN, Math.min(METRO_MAX, Math.round(v)));
+    metroBpmEl.textContent = metroBpm;
+    metroSlider.value = metroBpm;
+  }
+
+  function scheduleClick(time) {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.frequency.value = 1000;
+    gain.gain.setValueAtTime(0.0001, time);
+    gain.gain.exponentialRampToValueAtTime(0.6, time + 0.002);
+    gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.05);
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start(time);
+    osc.stop(time + 0.06);
+    // 소리 나는 순간에 맞춰 비트 LED 깜빡임
+    setTimeout(() => {
+      beatLed.classList.add('hit');
+      setTimeout(() => beatLed.classList.remove('hit'), 80);
+    }, Math.max(0, (time - audioCtx.currentTime) * 1000));
+  }
+
+  function metroScheduler() {
+    while (nextClickTime < audioCtx.currentTime + 0.12) {
+      scheduleClick(nextClickTime);
+      nextClickTime += 60 / metroBpm;
+    }
+  }
+
+  function startMetronome() {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    audioCtx.resume();
+    nextClickTime = audioCtx.currentTime + 0.05;
+    metroOn = true;
+    metroScheduler();
+    metroTimer = setInterval(metroScheduler, 25);
+    metroBtn.classList.add('on');
+    metroBtn.setAttribute('aria-pressed', 'true');
+    metroLabel.textContent = 'STOP';
+    metroStatus.textContent = 'RUNNING';
+  }
+
+  function stopMetronome() {
+    metroOn = false;
+    clearInterval(metroTimer);
+    metroTimer = null;
+    metroBtn.classList.remove('on');
+    metroBtn.setAttribute('aria-pressed', 'false');
+    metroLabel.textContent = 'START';
+    metroStatus.textContent = 'STOPPED';
+  }
+
+  metroBtn.addEventListener('click', (e) => {
+    metroOn ? stopMetronome() : startMetronome();
+    e.currentTarget.blur();
+  });
+  metroDown.addEventListener('click', (e) => { setMetroBpm(metroBpm - 1); e.currentTarget.blur(); });
+  metroUp.addEventListener('click',   (e) => { setMetroBpm(metroBpm + 1); e.currentTarget.blur(); });
+  metroSlider.addEventListener('input', () => setMetroBpm(+metroSlider.value));
+  metroSlider.addEventListener('change', () => metroSlider.blur());
+  metroSync.addEventListener('click', (e) => {
+    const bpm = parseInt(bpmDisplay.textContent, 10);
+    if (bpm) setMetroBpm(bpm);
+    e.currentTarget.blur();
+  });
+
+  // ---- 탭 전환 (BPM / METRONOME) ----
+  const tabButtons = document.querySelectorAll('.tab');
+  function showView(id) {
+    tabButtons.forEach(t => {
+      const on = t.dataset.view === id;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on);
+      document.getElementById(t.dataset.view).hidden = !on;
+    });
+    if (id === 'viewBpm') scheduleLayout();
+  }
+  tabButtons.forEach(t => t.addEventListener('click', (e) => {
+    showView(t.dataset.view);
+    e.currentTarget.blur();
+  }));
 
   // ---- 전체화면 토글 ----
   function toggleFullscreen() {
